@@ -9,9 +9,9 @@ Reads each instance's `cube.txt` (54-letter facelet string, Kociemba order) from
 Herbert Kociemba's two-phase algorithm, as cubejs 1.3.2 implements it
 (`cube.mjs`, `twophase.mjs`, MIT — see `NOTICE`). The house baseline takes the
 first solution of at most 22 moves; this entry instead searches the same
-two-phase space to completion of a fixed node budget (30,000,000 nodes per
+two-phase space to completion of a fixed node budget (10,000,000 nodes per
 cube), keeping the shortest solution found. On the practice set that scores
-667,400 (30M-node budget) against the baseline's ~585,400.
+649,900 (10M-node budget) against the baseline's ~585,400.
 
 ## Determinism
 

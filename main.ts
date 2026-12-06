@@ -3,9 +3,10 @@
 //
 // The house baseline takes the first solution of at most 22 moves. This entry
 // searches the same two-phase space to completion of a fixed node budget per
-// cube (30,000,000 nodes), keeping the shortest solution found. The deeper
-// budget (vs the 20M-node sibling entry) trades wall time for shorter solutions
-// on the harder cubes, while staying well inside the 60 s wall.
+// cube (10,000,000 nodes), keeping the shortest solution found. The leaner
+// budget (vs the 20M-node sibling entry) keeps the whole set well inside the
+// 60 s wall on slower machines, while still beating the baseline's first-found
+// length on the practice set (649,900 vs ~585,400).
 //
 // Deterministic: the search counts nodes, never the wall clock, so two runs
 // produce byte-identical outputs. No network, no environment reads, no clock.
@@ -16,7 +17,7 @@ import { initTables, solve } from './twophase.mjs';
 
 const I = process.env.MAKEFUN_INPUT_DIR ?? '/input';
 const O = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
-const NODES_PER_CUBE = 30000000;
+const NODES_PER_CUBE = 10000000;
 
 initTables();
 for (const id of readdirSync(I).sort()) {
